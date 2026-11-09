@@ -1,4 +1,4 @@
-import pygame, cpsc111.player as player
+import pygame, player
 
 pygame.init()
 window = pygame.display.set_mode((800, 600))
