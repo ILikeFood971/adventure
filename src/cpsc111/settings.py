@@ -1,0 +1,7 @@
+LOGICAL_W, LOGICAL_H = 192, 160
+GRID_COLS, GRID_ROWS = 20, 12
+SCALE = 5  # the amount the window is scaled up
+FPS = 60
+PLAYER_SIZE = 5
+PLAYER_SPEED = 40
+BACKGROUND = (170, 170, 170)

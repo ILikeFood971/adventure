@@ -1,11 +1,15 @@
-import pygame, player
+import pygame
+
+from cpsc111.player import Player
+from cpsc111.settings import BACKGROUND, LOGICAL_H, LOGICAL_W, SCALE
 
 pygame.init()
-window = pygame.display.set_mode((800, 600))
+window = pygame.display.set_mode((LOGICAL_W * SCALE, LOGICAL_H * SCALE))
+logical = pygame.Surface((LOGICAL_W, LOGICAL_H))
 clock = pygame.time.Clock()
 dt = 0
 
-player.init(window)
+player = Player("", LOGICAL_W // 2, LOGICAL_H // 2)
 running = True
 
 while running:
@@ -13,13 +17,11 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-  
-    window.fill("black")
+    player.update(dt)
 
-    player.update(dt, pygame.time.get_ticks())
-
-    player.draw(window)
+    logical.fill(BACKGROUND)
+    player.draw(logical)
+    pygame.transform.scale(logical, window.get_size(), window)
     pygame.display.flip()
-    
-    dt = clock.tick(60) / 1000 # limits FPS to 60
-    
+
+    dt = clock.tick(60) / 1000  # limits FPS to 60
