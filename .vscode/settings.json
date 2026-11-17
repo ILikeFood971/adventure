@@ -1,4 +1,4 @@
 {
-  "python.defaultInterpreterPath": ".venv/bin/python",
+  "python.analysis.extraPaths": ["${workspaceFolder}/src"],
   "python.terminal.activateEnvironment": true
 }
