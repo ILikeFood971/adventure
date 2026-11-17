@@ -12,9 +12,6 @@ class Player(Entity):
         self.pos = pygame.Vector2(x, y)
         self.set_color((255, 255, 255))
 
-    def set_color(self, color):
-        self.sprite.fill(color)
-
     def update(self, dt):
         keys = pygame.key.get_pressed()
         dx = keys[pygame.K_d] - keys[pygame.K_a]
