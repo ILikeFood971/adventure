@@ -4,7 +4,7 @@ from pathlib import Path
 import pygame
 
 from cpsc111 import walls
-from cpsc111.player import Player
+from cpsc111.player import *
 from cpsc111.settings import BACKGROUND, LOGICAL_H, LOGICAL_W, SCALE
 
 
@@ -32,7 +32,7 @@ def main() -> None:
 
         logical.fill(BACKGROUND)
 
-        player.update(dt)
+        player.update(dt, test_area)
         player.draw(logical)
 
         for wall in test_area:
