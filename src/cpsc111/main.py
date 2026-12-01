@@ -1,10 +1,7 @@
-import json
-from pathlib import Path
-
 import pygame
 
-from cpsc111 import walls
 from cpsc111.player import Player
+from cpsc111.room import RoomManager
 from cpsc111.settings import BACKGROUND, LOGICAL_H, LOGICAL_W, SCALE
 
 
@@ -16,11 +13,8 @@ def main() -> None:
     dt = 0
 
     pygame.display.set_caption("Json test area")
-    with open(Path(__file__).parent / "test_area.json", "r") as f:
-        test_area = json.load(f)
-
-    room = test_area["room_id"]
-    test_area = walls.from_json(room, test_area["layout"])
+    room_manager = RoomManager()
+    starting_area = room_manager.get_room("starting_area")
 
     player = Player("", LOGICAL_W // 2, LOGICAL_H // 2)
     running = True
@@ -35,7 +29,7 @@ def main() -> None:
         player.update(dt)
         player.draw(logical)
 
-        for wall in test_area:
+        for wall in starting_area.walls:
             wall.draw(logical)
 
         pygame.transform.scale(logical, window.get_size(), window)
