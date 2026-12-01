@@ -26,7 +26,7 @@ def main() -> None:
 
         logical.fill(BACKGROUND)
 
-        player.update(dt)
+        player.update(dt, test_area)
         player.draw(logical)
 
         for wall in starting_area.walls:

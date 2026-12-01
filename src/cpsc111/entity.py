@@ -13,3 +13,6 @@ class Entity:
 
     def set_color(self, color):
         self.sprite.fill(color)
+
+
+
