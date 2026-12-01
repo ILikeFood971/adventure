@@ -12,6 +12,9 @@ class Player(Entity):
         self.pos = pygame.Vector2(x, y)
         self.set_color((255, 255, 255))
 
+    def move_to(self, x, y):
+        self.pos.update(x, y)
+        self.rect.topleft = (x, y)
 
     def update(self, dt, walls):
       keys = pygame.key.get_pressed()

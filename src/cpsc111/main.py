@@ -1,8 +1,7 @@
 import pygame
 
-from cpsc111.player import Player
-from cpsc111.room import RoomManager
 from cpsc111.settings import BACKGROUND, LOGICAL_H, LOGICAL_W, SCALE
+from cpsc111.world import World
 
 
 def main() -> None:
@@ -13,10 +12,7 @@ def main() -> None:
     dt = 0
 
     pygame.display.set_caption("Json test area")
-    room_manager = RoomManager()
-    starting_area = room_manager.get_room("starting_area")
-
-    player = Player("", LOGICAL_W // 2, LOGICAL_H // 2)
+    world = World("starting_area")
     running = True
 
     while running:
@@ -26,11 +22,8 @@ def main() -> None:
 
         logical.fill(BACKGROUND)
 
-        player.update(dt, starting_area.walls)
-        player.draw(logical)
-
-        for wall in starting_area.walls:
-            wall.draw(logical)
+        world.update(dt)
+        world.draw(logical)
 
         pygame.transform.scale(logical, window.get_size(), window)
         pygame.display.flip()
