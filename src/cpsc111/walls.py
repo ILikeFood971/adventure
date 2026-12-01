@@ -10,13 +10,3 @@ class Wall(Entity):
         sprite = pygame.Surface((TILE_W, TILE_H))
         super().__init__(room_id, rect, sprite)
         self.set_color((255, 0, 0))
-
-
-def from_json(room_id: str, json: dict) -> list[Wall]:
-    walls = []
-    for y, row in enumerate(json):
-        for x, char in enumerate(row):
-            if char == "1":
-                walls.append(Wall(room_id, x, y))
-
-    return walls
