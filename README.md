@@ -18,13 +18,13 @@ Layout and rooms are generated procedurally allowing infinite replayability and 
 Requires [uv](https://docs.astral.sh/uv/) which will manage Python and dependencies.
 
 ```sh
-uv run cpsc111
+uv run adventure
 ```
 
 The seed is printed when the game starts. To play a specific world again:
 
 ```sh
-uv run cpsc111 --seed 42
+uv run adventure --seed 42
 ```
 
 ## Controls

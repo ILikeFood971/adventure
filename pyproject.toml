@@ -1,5 +1,5 @@
 [project]
-name = "cpsc111"
+name = "adventure"
 version = "0.1.0"
 description = "Final Project for CPSC111 - Atari 2600 Adventure reimagined in pygame"
 readme = "README.md"
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-cpsc111 = "cpsc111.main:main"
+adventure = "adventure.main:main"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]

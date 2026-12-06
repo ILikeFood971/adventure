@@ -1,7 +1,7 @@
 import pygame
 
-from cpsc111.entity import Entity
-from cpsc111.settings import PLAYER_SIZE, PLAYER_SPEED
+from adventure.entity import Entity
+from adventure.settings import PLAYER_SIZE, PLAYER_SPEED
 
 
 class Player(Entity):

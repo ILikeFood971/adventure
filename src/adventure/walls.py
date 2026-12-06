@@ -1,7 +1,7 @@
 import pygame
 
-from cpsc111.entity import Entity
-from cpsc111.settings import TILE_H, TILE_W
+from adventure.entity import Entity
+from adventure.settings import TILE_H, TILE_W
 
 
 class Wall(Entity):

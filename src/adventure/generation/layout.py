@@ -1,6 +1,6 @@
 import random
 
-from cpsc111.room import START_ROOM_ID, Direction
+from adventure.room import START_ROOM_ID, Direction
 
 MAP_WIDTH = 6
 MAP_HEIGHT = 5

@@ -1,6 +1,6 @@
 from enum import Enum
 
-from cpsc111.walls import Wall
+from adventure.walls import Wall
 
 START_ROOM_ID = "starting_area"
 

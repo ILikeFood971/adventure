@@ -1,6 +1,6 @@
 import random
 
-from cpsc111.room import START_ROOM_ID, Direction
+from adventure.room import START_ROOM_ID, Direction
 
 # REGION_STYLES[0] is always the start room's region
 REGION_STYLES = ["open", "maze", "open", "maze", "open"]

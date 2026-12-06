@@ -1,8 +1,8 @@
 import pygame
 
-from cpsc111.player import Player
-from cpsc111.room import Direction, Room
-from cpsc111.settings import LOGICAL_H, LOGICAL_W
+from adventure.player import Player
+from adventure.room import Direction, Room
+from adventure.settings import LOGICAL_H, LOGICAL_W
 
 
 class World:

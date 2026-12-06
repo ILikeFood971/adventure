@@ -3,10 +3,10 @@ import random
 
 import pygame
 
-from cpsc111.generation import generate_rooms
-from cpsc111.room import START_ROOM_ID
-from cpsc111.settings import BACKGROUND, LOGICAL_H, LOGICAL_W, SCALE
-from cpsc111.world import World
+from adventure.generation import generate_rooms
+from adventure.room import START_ROOM_ID
+from adventure.settings import BACKGROUND, LOGICAL_H, LOGICAL_W, SCALE
+from adventure.world import World
 
 
 def main() -> None:

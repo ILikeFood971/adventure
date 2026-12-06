@@ -1,7 +1,7 @@
 import random
 
-from cpsc111.room import Direction
-from cpsc111.settings import GRID_COLS, GRID_ROWS
+from adventure.room import Direction
+from adventure.settings import GRID_COLS, GRID_ROWS
 
 # tile positions of the maze's wall lines, the middle cell lines up with the doors
 WALL_LINES_X = [0, 4, 7, 12, 15, 19]

@@ -1,8 +1,8 @@
 import random
 
-from cpsc111.generation.maze import make_maze_room
-from cpsc111.room import Direction
-from cpsc111.settings import GRID_COLS, GRID_ROWS
+from adventure.generation.maze import make_maze_room
+from adventure.room import Direction
+from adventure.settings import GRID_COLS, GRID_ROWS
 
 # doors are always centered so they line up with the next room's door
 DOOR_SIZE = 4

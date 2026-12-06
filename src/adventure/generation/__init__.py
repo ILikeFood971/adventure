@@ -1,15 +1,15 @@
 import random
 
-from cpsc111.generation.interior import generate_interior
-from cpsc111.generation.layout import build_layout
-from cpsc111.generation.regions import (
+from adventure.generation.interior import generate_interior
+from adventure.generation.layout import build_layout
+from adventure.generation.regions import (
     COLORS,
     REGION_COUNT,
     REGION_STYLES,
     assign_regions,
 )
-from cpsc111.room import Room
-from cpsc111.walls import Wall
+from adventure.room import Room
+from adventure.walls import Wall
 
 
 def generate_rooms(seed: int) -> dict[str, Room]:

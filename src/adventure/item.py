@@ -1,7 +1,7 @@
 import pygame
 
-from cpsc111.entity import Entity
-from cpsc111.player import Player
+from adventure.entity import Entity
+from adventure.player import Player
 
 OFFSET = pygame.Vector2((-10, -10))
 
