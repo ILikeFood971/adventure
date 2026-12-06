@@ -1,15 +1,15 @@
 import pygame
 
 from cpsc111.player import Player
-from cpsc111.room import Direction, RoomManager
+from cpsc111.room import Direction, Room
 from cpsc111.settings import LOGICAL_H, LOGICAL_W
 
 
 class World:
-    def __init__(self, start_room_id: str) -> None:
-        self.room_manager = RoomManager()
-        self.current_room = self.room_manager.get_room(start_room_id)
-        self.player = Player(start_room_id, LOGICAL_W // 2, LOGICAL_H // 2)
+    def __init__(self, rooms: dict[str, Room], start_room_id: str) -> None:
+        self.rooms = rooms
+        self.current_room = rooms[start_room_id]
+        self.player = Player(LOGICAL_W // 2, LOGICAL_H // 2)
 
     def update(self, dt: float) -> None:
         self.player.update(dt, self.current_room.walls)
@@ -22,29 +22,25 @@ class World:
         self.player.draw(surface)
 
     def _handle_screen_edges(self) -> None:
+        # sides without a neighbor are solid, so there is always a neighbor when player reaches screen edge
         rect = self.player.rect
-        neighbors = self.current_room.neighbors
-
-        if rect.left < 0 and Direction.LEFT not in neighbors:
-            self.player.move_to(0, rect.y)
-        if rect.right > LOGICAL_W and Direction.RIGHT not in neighbors:
-            self.player.move_to(LOGICAL_W - rect.width, rect.y)
-        if rect.top < 0 and Direction.UP not in neighbors:
-            self.player.move_to(rect.x, 0)
-        if rect.bottom > LOGICAL_H and Direction.DOWN not in neighbors:
-            self.player.move_to(rect.x, LOGICAL_H - rect.height)
+        x, y = rect.x, rect.y
 
         if rect.right <= 0:
-            direction, x, y = Direction.LEFT, LOGICAL_W - rect.width, rect.y
+            direction = Direction.LEFT
+            x = LOGICAL_W - rect.width
         elif rect.left >= LOGICAL_W:
-            direction, x, y = Direction.RIGHT, 0, rect.y
+            direction = Direction.RIGHT
+            x = 0
         elif rect.bottom <= 0:
-            direction, x, y = Direction.UP, rect.x, LOGICAL_H - rect.height
+            direction = Direction.UP
+            y = LOGICAL_H - rect.height
         elif rect.top >= LOGICAL_H:
-            direction, x, y = Direction.DOWN, rect.x, 0
+            direction = Direction.DOWN
+            y = 0
         else:
             return
 
-        self.current_room = self.room_manager.get_room(neighbors[direction])
+        next_room_id = self.current_room.neighbors[direction]
+        self.current_room = self.rooms[next_room_id]
         self.player.move_to(x, y)
-        self.player.room_id = self.current_room.room_id

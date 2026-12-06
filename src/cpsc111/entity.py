@@ -2,8 +2,7 @@ import pygame
 
 
 class Entity:
-    def __init__(self, room_id: str, rect: pygame.Rect, sprite: pygame.Surface):
-        self.room_id = room_id
+    def __init__(self, rect: pygame.Rect, sprite: pygame.Surface):
         self.rect = rect
         self.sprite = sprite
 

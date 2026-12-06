@@ -1,18 +1,28 @@
+import argparse
+import random
+
 import pygame
 
+from cpsc111.generation import generate_rooms
+from cpsc111.room import START_ROOM_ID
 from cpsc111.settings import BACKGROUND, LOGICAL_H, LOGICAL_W, SCALE
 from cpsc111.world import World
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=random.randrange(1_000_000))
+    seed = parser.parse_args().seed
+    print(f"Seed: {seed}")
+
     pygame.init()
     window = pygame.display.set_mode((LOGICAL_W * SCALE, LOGICAL_H * SCALE))
     logical = pygame.Surface((LOGICAL_W, LOGICAL_H))
     clock = pygame.time.Clock()
-    dt = 0
+    dt = 0.0
 
-    pygame.display.set_caption("Json test area")
-    world = World("starting_area")
+    pygame.display.set_caption("Adventure")
+    world = World(generate_rooms(seed), START_ROOM_ID)
     running = True
 
     while running:

@@ -5,5 +5,5 @@ TILE_H = LOGICAL_H // GRID_ROWS
 SCALE = 5  # the amount the window is scaled up
 FPS = 60
 PLAYER_SIZE = 5
-PLAYER_SPEED = 40
+PLAYER_SPEED = 60
 BACKGROUND = (170, 170, 170)

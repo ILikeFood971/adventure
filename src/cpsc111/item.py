@@ -11,7 +11,7 @@ class Item(Entity):
 
     def __init__(self, room_id: str, x: int, y: int, sprite: pygame.Surface):
         rect = pygame.Rect(x, y, sprite.width, sprite.height)
-        super().__init__(room_id, rect, sprite)
+        super().__init__(rect, sprite)
         self.pos = pygame.Vector2(x, y)
         self.set_color((255, 255, 0))
 
