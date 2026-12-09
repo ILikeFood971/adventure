@@ -22,14 +22,22 @@ def main() -> None:
     dt = 0.0
 
     pygame.display.set_caption("Adventure")
-    world = World(generate_rooms(seed), START_ROOM_ID)
+    world = World(generate_rooms(seed), START_ROOM_ID, seed)
     running = True
 
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-
+            elif event.type == pygame.KEYDOWN and (world.game_won or world.player.hp <= 0):
+                if event.key == pygame.K_r:
+                    print(f"Restarting Seed: {seed}")
+                    world = World(generate_rooms(seed), START_ROOM_ID, seed)
+                elif event.key == pygame.K_n:
+                    seed = random.randrange(1_000_000)
+                    print(f"New Seed: {seed}")
+                    world = World(generate_rooms(seed), START_ROOM_ID, seed)
+                    
         logical.fill(BACKGROUND)
 
         world.update(dt)

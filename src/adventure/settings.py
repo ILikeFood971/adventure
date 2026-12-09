@@ -6,4 +6,7 @@ SCALE = 5  # the amount the window is scaled up
 FPS = 60
 PLAYER_SIZE = 5
 PLAYER_SPEED = 60
+BOSS_SIZE = 32
+BOSS_SPEED = PLAYER_SPEED * 0.55
 BACKGROUND = (170, 170, 170)
+SWORD_SIZE = 0.5
